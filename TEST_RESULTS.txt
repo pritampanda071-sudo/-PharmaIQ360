@@ -1,0 +1,16 @@
+test_demo_navigation_and_footer (test_interface.InterfaceTests.test_demo_navigation_and_footer) ... 2026-12-27 21:33:39.405 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_all_qc_limits (test_workflow.WorkflowTests.test_all_qc_limits) ... ok
+test_fmea_score (test_workflow.WorkflowTests.test_fmea_score) ... ok
+test_high_risk_hold (test_workflow.WorkflowTests.test_high_risk_hold) ... ok
+test_invalid_input (test_workflow.WorkflowTests.test_invalid_input) ... ok
+test_isolated_sample_workspace (test_workflow.WorkflowTests.test_isolated_sample_workspace) ... ok
+test_login_and_reinitialization (test_workflow.WorkflowTests.test_login_and_reinitialization) ... ok
+test_oos_hold (test_workflow.WorkflowTests.test_oos_hold) ... ok
+test_qc_outcome (test_workflow.WorkflowTests.test_qc_outcome) ... ok
+test_role_permission (test_workflow.WorkflowTests.test_role_permission) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 6.245s
+
+OK

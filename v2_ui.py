@@ -24,7 +24,7 @@ def table(df):
     if df.empty:
         st.info('No records yet.')
     else:
-        st.dataframe(df, use_container_width=True, hide_index=True)
+        st.dataframe(df, width="stretch", hide_index=True)
 
 def run(action,*args,success='Saved successfully.'):
     try:
@@ -38,7 +38,7 @@ def run(action,*args,success='Saved successfully.'):
 def batch_choice(label='Select batch'):
     ids=read('batches')['batch_id'].tolist()
     if not ids:
-        st.info('Register a batch first using the QC account.')
+        st.info('Register a batch first using the QC Analyst role.')
         return None
     return st.selectbox(label,ids)
 
@@ -91,7 +91,7 @@ def register(user,role):
             manufactured=st.date_input('Manufacturing date',max_value=date.today())
             submitted=st.form_submit_button('Register batch')
         if submitted: run(core.register,user,batch,manufactured)
-    else: st.info('Read-only for this role. Register batches using the QC account.')
+    else: st.info('Read-only for this role. Switch to QC Analyst to register batches.')
     table(read('batches'))
 
 def specification_label(k):
@@ -227,7 +227,7 @@ def audit(user,role):
     if role in ('Admin','QA Reviewer'):
         if st.download_button('Download activity log',export_safe(df).to_csv(index=False).encode(),'PharmaIQ360_Audit.csv','text/csv'):
             core.note(user,'Audit export requested','Filtered activity log')
-    st.warning('Local prototype activity log; original v1 records are retained. Not tamper-proof, not a validated Part 11 audit trail.')
+    st.warning('Prototype activity log; original v1 records are retained. Not tamper-proof, not a validated Part 11 audit trail.')
 
 def verification_tests():
     tests=[]
@@ -309,7 +309,7 @@ def reports(user,role):
 def architecture(user,role):
     st.header('System architecture & consulting workflow')
     st.markdown('**User requirements → Role-specific workflow → SQLite transactions → Quality rules → Review → Reporting**')
-    table(pd.DataFrame([('Python','Quality rules, input checks and role guards'),('Streamlit','Forms, dashboards and session login'),('SQLite','Existing and additive tables; parameterized writes'),('Pandas','Quality data summaries'),('ReportLab / openpyxl','PDF / Excel exports')],columns=['Technology','Purpose']))
+    table(pd.DataFrame([('Python','Quality rules, input checks and role guards'),('Streamlit','Forms, dashboards and role-specific demo navigation'),('SQLite','Existing and additive tables; parameterized writes'),('Pandas','Quality data summaries'),('ReportLab / openpyxl','PDF / Excel exports')],columns=['Technology','Purpose']))
     st.subheader('Demo responsibilities')
     table(pd.DataFrame([('QC Analyst','Register batch, capture QC results, initiate investigations, assess risk'),('QA Reviewer','Record findings, manage CAPA, review batch, export reports, run verification'),('Admin','Read records, run verification and export reports')],columns=['Role','Access']))
-    st.caption('AI-assisted development; rule-based decision support, not machine learning. Local demonstration only. Historical v1 activity entries are not retroactively reconstructed.')
+    st.caption('AI-assisted development; rule-based decision support, not machine learning. Educational demonstration only. Historical v1 activity entries are not retroactively reconstructed.')

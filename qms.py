@@ -1,8 +1,9 @@
 from database import connect
+from contextlib import closing
 
 
 def initialize_qms():
-    with connect() as conn:
+    with closing(connect()) as conn, conn:
         conn.executescript("""
             CREATE TABLE IF NOT EXISTS investigations (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -58,4 +59,3 @@ def calculate_risk(severity, occurrence, detectability):
     return rpn, level
 
 
-initialize_qms()

@@ -7,7 +7,7 @@ import secrets
 from contextlib import contextmanager, closing
 from datetime import datetime, timezone
 
-from database import connect
+from database import connect, initialize_database
 from qms import initialize_qms, calculate_risk
 from quality import SPECIFICATIONS, evaluate_result
 
@@ -28,6 +28,7 @@ def transaction():
             raise
 
 def init():
+    initialize_database()
     initialize_qms()
     with closing(connect()) as c:
         c.executescript('''

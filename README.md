@@ -62,6 +62,14 @@ Dashboard and Quality Reports
 7. Track corrective and preventive actions.
 8. Review activity records and generate reports.
 
+## Portfolio edition 2.1
+
+[Live portfolio](https://pharmaiq360.onrender.com/)
+
+The public portfolio defaults to a synthetic, session-isolated workspace. Choose the QC Analyst, QA Reviewer, or Admin demo role on the landing page; no public account setup or password is required. Each Streamlit browser session starts with sample batches, QC results, risk records, an investigation and a CAPA. Role switching preserves that session's changes; Reset sample workspace discards them. The database is temporary and must not be used for real or confidential data. Demo role selection is **not authentication**.
+
+The previous local password-based workspace remains an explicit offline-only mode. Do not expose it to a public network. Render always uses the public demo.
+
 ## Running the Application
 
 Install the required Python dependencies before running.
@@ -72,9 +80,31 @@ Start the application using:
 python -m streamlit run app.py
 ```
 
-The application is designed to run locally through
-a web browser. Core local features do not require
-an internet connection after dependency installation.
+By default the local run also opens the temporary demo. To run the private, password-based offline workspace, set `PHARMAIQ_LOCAL_MODE=1` and bind to loopback only:
+
+```bash
+PHARMAIQ_LOCAL_MODE=1 python -m streamlit run app.py --server.address=127.0.0.1
+```
+
+No real data should be entered in the public portfolio. Render free instances may sleep and discard local files, and no persistence or availability guarantee is made.
+
+## Deployment
+
+Use a Python Web Service on Render with these settings:
+
+- Build: `pip install -r requirements.txt`
+- Start: `streamlit run app.py --server.address=0.0.0.0 --server.port=$PORT --server.headless=true`
+- Root directory: repository root
+- Instance: Free, if offered for the account and use case
+- Auto-deploy: on commit to main
+
+## Functional checks
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The included tests cover configured QC limits, invalid numeric inputs, FMEA, access guards, batch holds, CAPA transitions, login, public workspace isolation, and Streamlit demo navigation. They do not constitute formal CSV/CSA, penetration testing, production security certification, or pharmaceutical method validation.
 
 ## Pharmaceutical Domain Concepts
 
