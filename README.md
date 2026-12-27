@@ -120,3 +120,20 @@ Guru Nanak Institute of Pharmaceutical Science
 and Technology (GNIPST)
 
 Independent Technical Project | December 2026
+## Application Screenshots
+
+### 1. Quality Management Dashboard
+
+![Dashboard](dashboard.jpg)
+
+### 2. Laboratory Information Management System
+
+![Smart LIMS](lims.jpg)
+
+### 3. Out-of-Specification Investigation
+
+![OOS Investigation](oos.jpg)
+
+### 4. Corrective and Preventive Action Management
+
+![CAPA Management](CAPA.jpg)
