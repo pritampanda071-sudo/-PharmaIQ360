@@ -10,7 +10,7 @@ import v2_core as core
 import v2_ui as ui
 import demo_workspace
 
-st.set_page_config(page_title='PharmaIQ360 | Quality Intelligence', page_icon=str(Path(__file__).parent/'assets'/'favicon.png'), layout='wide', initial_sidebar_state='expanded')
+st.set_page_config(page_title='PharmaIQ360 | Quality Intelligence', page_icon=str(Path(__file__).parent/'favicon.png') if (Path(__file__).parent/'favicon.png').exists() else '🧪', layout='wide', initial_sidebar_state='expanded')
 apply_design()
 brand_header()
 

@@ -2,48 +2,43 @@ import streamlit as st
 
 def apply_design():
     st.markdown("""<style>
-    .stApp {background:#F6F8FC;}
-    header[data-testid="stHeader"] {background:rgba(246,248,252,.94);}
+    .stApp {background:radial-gradient(ellipse at 15% 15%,#342064 0%,transparent 48%),radial-gradient(ellipse at 85% 80%,#073c55 0%,transparent 50%),#0b1025;background-size:150% 150%;animation:aurora 18s ease infinite alternate;color:#f0f5ff;color-scheme:dark;}
+    @keyframes aurora {from{background-position:0% 0%}to{background-position:100% 100%}}
+    @keyframes rise {from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes glow {50%{box-shadow:0 0 24px #22d3ee55}}
+    @keyframes drift {50%{transform:translateY(-9px) rotate(8deg)}}
+    header[data-testid="stHeader"] {background:#0b1025dd;}
     .block-container {max-width:1430px;padding:2.2rem 2.5rem 4rem;}
-    [data-testid="stSidebar"] {background:#102E49;}
-    [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
-    [data-testid="stSidebar"] h1, [data-testid="stSidebar"] h2,
-    [data-testid="stSidebar"] label, [data-testid="stSidebar"] small {color:#F1F6FA!important;}
-    [data-testid="stSidebar"] [role="radiogroup"] label {padding:6px 9px;border-radius:7px;}
-    [data-testid="stSidebar"] [role="radiogroup"] label:hover {background:#224B65;}
-    [data-testid="stSidebar"] [data-testid="stWidgetLabel"] p {color:#D0E2EE!important;}
-    [data-testid="stSidebar"] button {border-color:#55748B;}
-    [data-testid="stMetric"] {padding:18px 20px;background:white;border:1px solid #DCE5EF;border-left:4px solid #067C91;border-radius:12px;min-height:100px;}
-    [data-testid="stMetricValue"] {color:#123C58;font-weight:700;}
-    [data-testid="stMetricLabel"] p {color:#52677D;font-weight:600;}
-    h1,h2,h3 {color:#102E49;letter-spacing:-.025em;}
-    [data-testid="stForm"] {background:white;padding:24px;border:1px solid #DCE5EF;border-radius:14px;}
-    [data-testid="stDataFrame"] {border:1px solid #DCE5EF;border-radius:10px;}
-    .piq-header {display:flex;align-items:center;gap:16px;color:white;background:linear-gradient(110deg,#102E49,#075C70);padding:24px 28px;border-radius:16px;margin:0 0 14px;}
-    .piq-mark {width:57px;height:57px;border-radius:14px;display:grid;place-items:center;background:#FFFFFF19;border:1px solid #FFFFFF45;font-size:19px;font-weight:800;letter-spacing:-1px;flex:none;color:#FFF;}
-    .piq-name {font-size:29px;font-weight:800;line-height:1.15;letter-spacing:-.8px;color:#FFF;}
-    .piq-tagline {color:#D9EDF2;font-size:14px;margin-top:6px;}
-    .piq-edition {margin-left:auto;background:#FFFFFF17;border:1px solid #FFFFFF40;padding:7px 12px;border-radius:8px;color:#E1F4F6;font-size:12px;font-weight:600;white-space:nowrap;}
-    .piq-footer {border-top:1px solid #DCE5EF;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 0 0;margin-top:30px;color:#536A7D;font-size:12px;flex-wrap:wrap;}
-    .piq-footer strong {color:#102E49;font-size:14px;}
-    .piq-footer a {color:#067C91;font-weight:650;text-decoration:none;margin-left:13px;}
-    .piq-footer a:hover {text-decoration:underline;}
-    .piq-legal {color:#536A7D;font-size:12px;line-height:1.6;margin-top:8px;}
-    @media(max-width:650px) {
-       .block-container {padding:1.3rem 1rem 3rem;}
-       .piq-header {padding:18px;gap:11px;flex-wrap:wrap;}
-       .piq-mark {width:45px;height:45px;font-size:16px;}
-       .piq-name {font-size:24px;}
-       .piq-tagline {font-size:12px;}
-       .piq-edition {margin-left:0;}
-       .piq-footer a {margin:0 12px 0 0;}
-    }
+    [data-testid="stSidebar"] {background:linear-gradient(160deg,#141936,#211744);border-right:1px solid #6552a4;}
+    h1,h2,h3 {color:#f1f5ff!important;letter-spacing:-.025em;}
+    [data-testid="stMarkdownContainer"] p,[data-testid="stWidgetLabel"] p {color:#e2e8ff;}
+    [data-testid="stCaptionContainer"] {color:#b9c8e9!important;}
+    [data-testid="stMetric"],[data-testid="stVerticalBlockBorderWrapper"],[data-testid="stForm"] {background:linear-gradient(145deg,#24254bd9,#152a43d9);border:1px solid #6356a4;border-radius:16px;box-shadow:0 8px 28px #0003;animation:rise .45s ease both;transition:transform .2s,box-shadow .2s;}
+    [data-testid="stMetric"] {padding:18px;border-left:4px solid #22d3ee;}
+    [data-testid="stMetric"]:hover {transform:translateY(-3px);box-shadow:0 0 24px #22d3ee33;}
+    [data-testid="stMetricValue"] {color:#67e8f9;font-weight:700;}
+    [data-testid="stDataFrame"] {border:1px solid #6552a4;border-radius:10px;}
+    .stButton button,.stDownloadButton button,.stFormSubmitButton button {background:linear-gradient(110deg,#22d3ee,#60a5fa)!important;color:#08162b!important;border:0!important;border-radius:12px;min-height:44px;font-weight:700;transition:transform .2s,box-shadow .2s;}
+    .stButton button p,.stDownloadButton button p,.stFormSubmitButton button p {color:#08162b!important;}
+    .stButton button:hover,.stDownloadButton button:hover {transform:translateY(-2px);box-shadow:0 0 22px #22d3ee88;}
+    .piq-header {position:relative;overflow:hidden;display:flex;align-items:center;gap:16px;background:linear-gradient(110deg,#5424a6,#1746a2,#075c79);background-size:180% 180%;animation:aurora 12s ease infinite alternate;padding:24px 28px;border:1px solid #8b7cf1;border-radius:18px;margin-bottom:14px;}
+    .piq-header:after {content:"";position:absolute;right:14%;top:8px;width:95px;height:95px;opacity:.22;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg stroke='%2367e8f9' stroke-width='2' fill='none'%3E%3Cpath d='M20 35L50 15 80 35 80 65 50 85 20 65Z M50 15L50 50 80 65 M20 65L50 50'/%3E%3C/g%3E%3Cg fill='%23a5f3fc'%3E%3Ccircle cx='20' cy='35' r='5'/%3E%3Ccircle cx='50' cy='15' r='5'/%3E%3Ccircle cx='80' cy='35' r='5'/%3E%3Ccircle cx='80' cy='65' r='5'/%3E%3Ccircle cx='50' cy='85' r='5'/%3E%3Ccircle cx='20' cy='65' r='5'/%3E%3Ccircle cx='50' cy='50' r='6'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;animation:drift 6s ease infinite;}
+    .piq-mark {width:57px;height:57px;border-radius:14px;display:grid;place-items:center;background:#101c49;border:1px solid #67e8f9;font-size:19px;font-weight:800;flex:none;color:#a5f3fc;animation:glow 4s infinite;}
+    .piq-name {font-size:29px;font-weight:800;color:#fff;line-height:1.15;}
+    .piq-tagline {color:#dce9ff;font-size:14px;margin-top:6px;}
+    .piq-edition {margin-left:auto;background:#101c49;border:1px solid #8b7cf1;padding:7px 12px;border-radius:8px;color:#a5f3fc;font-size:12px;white-space:nowrap;z-index:1;}
+    .piq-footer {border-top:1px solid #6552a4;display:flex;justify-content:space-between;gap:14px;padding:18px 0 0;margin-top:30px;color:#c4d0ed;font-size:12px;flex-wrap:wrap;}
+    .piq-footer strong {color:#67e8f9;font-size:14px;text-shadow:0 0 12px #22d3ee66;}
+    .piq-footer a {color:#a5f3fc;font-weight:650;margin-left:13px;}
+    .piq-legal {color:#b9c8e9;font-size:12px;line-height:1.6;margin-top:8px;}
+    @media(max-width:650px){.block-container{padding:1.3rem 1rem 3rem;}.piq-header{padding:18px;gap:11px;flex-wrap:wrap;}.piq-mark{width:45px;height:45px;}.piq-name{font-size:24px;}.piq-edition{margin-left:0;}.piq-footer a{margin:0 12px 0 0;}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;}}
     </style>""", unsafe_allow_html=True)
 
 def brand_header():
     st.markdown("""<div class="piq-header"><div class="piq-mark">IQ</div>
     <div><div class="piq-name">PharmaIQ360</div><div class="piq-tagline">Pharmaceutical Quality Intelligence</div></div>
-    <div class="piq-edition">Portfolio edition 2.1</div></div>""", unsafe_allow_html=True)
+    <div class="piq-edition">Futuristic edition 4.0</div></div>""", unsafe_allow_html=True)
 
 def brand_footer():
     st.markdown("""<div class="piq-footer"><div><strong>Developed by Pritam Panda</strong><br>

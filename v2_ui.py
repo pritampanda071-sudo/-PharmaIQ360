@@ -63,13 +63,13 @@ def dashboard(user,role):
         st.subheader('QC results by test')
         if not r.empty:
             chart=r.groupby(['test_name','status']).size().unstack(fill_value=0).reindex(columns=['PASS','OOS'],fill_value=0)
-            st.bar_chart(chart,color=['#16a085','#e35c67'])
+            st.bar_chart(chart,color=['#22D3EE','#FB7185'])
         else: st.info('No QC results.')
     with right:
         st.subheader('Risk distribution')
         if not risk.empty:
             chart=risk.risk_level.value_counts().reindex(['Low','Medium','High'],fill_value=0)
-            st.bar_chart(chart,color='#0789bd')
+            st.bar_chart(chart,color='#A78BFA')
         else: st.info('No risk assessments.')
     st.subheader('Batch decision support')
     states=pd.DataFrame([{'Batch':x,**core.state(x)} for x in b.batch_id])
@@ -282,12 +282,12 @@ def report_bytes():
             for col in ws.columns:
                 ws.column_dimensions[col[0].column_letter].width=min(50,max(15,len(str(col[0].value))+4))
             from openpyxl.styles import Font,PatternFill
-            for cell in ws[1]: cell.fill=PatternFill('solid',fgColor='0B3157'); cell.font=Font(color='FFFFFF',bold=True)
+            for cell in ws[1]: cell.fill=PatternFill('solid',fgColor='123D32'); cell.font=Font(color='FFFFFF',bold=True)
     pdf=BytesIO(); styles=getSampleStyleSheet()
     story=[Paragraph('PharmaIQ 360 | Quality intelligence',styles['Title']),Paragraph('Educational quality summary • Generated '+datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC'),styles['Normal']),Spacer(1,14)]
     def make_table(rows,widths):
         t=Table(rows,colWidths=widths,repeatRows=1)
-        t.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),colors.HexColor('#0B3157')),('TEXTCOLOR',(0,0),(-1,0),colors.white),('FONTNAME',(0,0),(-1,0),'Helvetica-Bold'),('ROWBACKGROUNDS',(0,1),(-1,-1),[colors.white,colors.HexColor('#EDF5FA')]),('VALIGN',(0,0),(-1,-1),'TOP'),('BOTTOMPADDING',(0,0),(-1,-1),7),('TOPPADDING',(0,0),(-1,-1),7)])); return t
+        t.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),colors.HexColor('#123D32')),('TEXTCOLOR',(0,0),(-1,0),colors.white),('FONTNAME',(0,0),(-1,0),'Helvetica-Bold'),('ROWBACKGROUNDS',(0,1),(-1,-1),[colors.white,colors.HexColor('#E7EFE8')]),('VALIGN',(0,0),(-1,-1),'TOP'),('BOTTOMPADDING',(0,0),(-1,-1),7),('TOPPADDING',(0,0),(-1,-1),7)])); return t
     story += [make_table([['Module','Records']]+[[k.replace('_',' ').title(),str(len(v))] for k,v in data.items()],[300,100]),Spacer(1,14),Paragraph('Batch review status',styles['Heading2'])]
     if not states.empty:
         story.append(make_table([['Batch','Decision support','OOS']]+[[Paragraph(escape(str(r.Batch)),styles['Normal']),Paragraph(escape(r.status),styles['Normal']),str(r.alerts)] for r in states.itertuples()],[110,240,50]))
